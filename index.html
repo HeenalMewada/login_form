@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="CSS/style.css">
+
+
+</head>
+
+<body>
+
+    <form action="">
+        <fieldset>
+            <h2>Login Here</h2>
+            <label for="fname"> User name </label><br>
+            <i class='fas fa-user-alt'></i>
+
+            <input type="text" name="fname" id="fname" required><br>
+            <div class="error" style="color: red;"></div> <br>
+            <label for="Password"> Password</label><br>
+            <i class="fa fa-lock"></i>
+
+            <input type="password" name="password" id="password" required><br>
+            <div class="error" style="color: red;"></div> <br>
+            <div class="main">
+                <input type="checkbox" name="remember-me" id="remember-me">
+                <label for="remember-me">Remember Me</label>
+                <a href="">Forgot password</a>
+            </div><br><br>
+
+            <button onclick="validate_form(event)">Submit</button><br>
+            <P>Don't have an Account? <a href="#Register" style="color: white;">Register</a></P>
+        </fieldset>
+    </form>
+</body>
+<script>
+
+    
+    function validate_form(event) {
+        event.preventDefault();
+        let name = document.getElementById("fname").value;
+        let password = document.getElementById("password").value;
+        let error = document.getElementsByClassName("error");
+        let isValid = true;
+
+        if (name == "") {
+            error[0].innerText = "*Name is required";
+            isValid = false;
+
+        }
+        if (password == "") {
+            error[1].innerText = "*Password is required";
+            isValid = false;
+        }
+        // let x = localStorage.setItem("name", name);
+        // console.log(x);
+        // let y = localStorage.setItem("password", password);
+        // console.log(y);
+
+        // let storedName=localStorage.getItem("name");
+        // let a=JSON.toStringify(storedName);
+        // console.log(a);
+
+        if (isValid) {
+            if (name == "Heenal" && password == "Heenal30$") {
+                // console.log("User is login...");
+                alert("User is login...");
+
+            } else {
+                // console.log("Invalid Username or Password");
+                // error.innerText="Invalid Username or Password";
+                alert("Invalid Username or Password");
+            }
+        }
+        //     // Proceed only if fields are filled
+        // if (isValid) {
+        //     if (name === "Heenal" && password === "Heenal30$") {
+        //         alert("User is login...");
+        //         // You can redirect or perform other actions here
+        //     } else {
+        //         alert("Invalid Username or Password");
+        //     }
+        // }      
+    }
+</script>
+
+</html>
